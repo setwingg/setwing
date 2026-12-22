@@ -82,7 +82,7 @@ input[type=checkbox]{-webkit-appearance:none;appearance:none;width:44px;height:4
 .sub{margin:0;padding-left:1.3em;max-width:62ch;display:grid;gap:10px}
 details{border-top:1px solid #0d0f1733;max-width:62ch}summary{cursor:pointer;font-weight:650;padding-block:11px}details p{padding-bottom:12px}
 .warns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px}.warns div{background:#0f5aa8;color:#fff;border-radius:4px;padding:18px;min-height:176px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}.warns strong{font-size:18px;font-weight:600}.warns u,.warns em{outline:3px solid #ffd60a;outline-offset:4px;border-radius:2px}.warns em{margin-top:auto;font-style:normal;border:2px solid #fff;padding:5px 14px}
-.help button{background:var(--blue);color:var(--ink)}.help button:hover{background:#a3b8ff}
+.help .btn{background:var(--blue);color:var(--ink)}.help .btn:hover{background:#a3b8ff}
 code{overflow-wrap:anywhere;font-size:.94em;background:#ffffff1f;padding:2px 6px;border-radius:5px}
 .steps img{border-radius:12px}
 @media(min-width:1001px){.steps>li:has(>img){grid-template-columns:44px minmax(0,1fr) 340px}}
@@ -187,9 +187,10 @@ code{overflow-wrap:anywhere;font-size:.94em;background:#ffffff1f;padding:2px 6px
       <details><summary>I want my old cues back</summary><p>Press <b>Undo last write</b> in the Cues tab.</p></details></div><img src="shots/cues-phone.webp" width="1000" height="1388" loading="lazy" alt="A song with its cue flags in the Cues tab"></li>
   </ol></main>
   <section class="band dark"><div class="in wide flip help"><div class="txt"><h2>Something broke or felt confusing?</h2>
-    <p>Message whoever sent you here. Small things count too. Say what you clicked and what happened, and add a screenshot if you can.</p>
-    <p><button type="button" id="copy">Copy a message to fill in</button> <span id="copied" role="status"></span></p></div>
-    <div class="txt"><h3>If it crashed</h3><p>Press the Windows key and R together, paste <code>%APPDATA%\DJ Suite</code> and press Enter. Send the file called <b>djsuite.log</b>. It can include folder names from your PC.</p></div>
+    <p>Tell us in a short form. Small things count too. Say what you clicked and what happened.</p>
+    <p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc5WOR0vZgcmiiCqbEloWL8QazfVOhmnQiRQK5Wdb0OTiJJlw/viewform" target="_blank" rel="noopener">Report a problem</a></p>
+    <p>The form only takes text. Got a screenshot? Send it to whoever sent you here.</p></div>
+    <div class="txt"><h3>If it crashed</h3><p>Press the Windows key and R together, paste <code>%APPDATA%\DJ Suite</code> and press Enter. Send the file called <b>djsuite.log</b> to whoever sent you here, because the form can't take files. It can include folder names from your PC.</p></div>
   </div></section>
 </div>
 <footer class="dark foot"><p class="in">Setwing is independent. It isn't made, endorsed or supported by Serato or Akai, and their names belong to them. The tracks and artists shown are made up.</p></footer>
@@ -244,12 +245,6 @@ const EMAIL_FIELD = "fields[email]";
   try { const got = JSON.parse(localStorage.getItem(KEY) || "[]"); steps.forEach(b => b.checked = got.includes(b.id)); } catch (e) {}
   steps.forEach(b => b.onchange = () => { count(); try { localStorage.setItem(KEY, JSON.stringify(steps.filter(x => x.checked).map(x => x.id))); } catch (e) {} });
   count();
-
-  $("copy").onclick = async () => {
-    const text = "Setwing problem\nTab I was in: \nWhat I clicked: \nWhat happened: \nWas Serato open: ";
-    try { await navigator.clipboard.writeText(text); $("copied").textContent = "Copied. Paste it into a message."; }
-    catch (e) { $("copied").textContent = "Couldn't copy. Just say which tab you were in, what you clicked and what happened."; }
-  };
 
   const ro = new ResizeObserver(draw); ro.observe($("wave")); show();
 
